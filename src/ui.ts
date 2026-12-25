@@ -2,7 +2,7 @@
  * daily mode (local date), dark-ish styling. */
 
 import {
-  ANSWERS,
+  KEY_ROWS,
   MAX_GUESSES,
   WORD_LEN,
   applyResult,
@@ -32,7 +32,9 @@ function load(): Saved {
     const raw = localStorage.getItem(STORAGE);
     if (raw) {
       const saved = JSON.parse(raw) as Saved;
-      if (saved.date === todayLocalDateString() && saved.answer) return saved;
+      if (saved.date === todayLocalDateString() && isValidWord(saved.answer) &&
+          Array.isArray(saved.guesses) && saved.guesses.every(isValidWord)) return saved;
+      return { answer: dailyWord(), guesses: [], date: todayLocalDateString(), stats: saved.stats ?? emptyStats() };
     }
   } catch {
     /* fall through to a fresh game */
@@ -72,7 +74,7 @@ function buildBoard(): void {
 function buildKeyboard(): void {
   const kb = document.getElementById("keyboard") as HTMLElement;
   kb.innerHTML = "";
-  const rows = ["euıoüpa", "rtyşghjkl", "zcvbnmöqwx", "⏎"];
+  const rows = [...KEY_ROWS, "⏎"];
   for (const row of rows) {
     const rowEl = document.createElement("div");
     rowEl.className = "kb-row";
@@ -82,7 +84,7 @@ function buildKeyboard(): void {
         rowEl.appendChild(keyButton("←", "Backspace"));
         continue;
       }
-      rowEl.appendChild(keyButton(letter.toUpperCase(), letter));
+      rowEl.appendChild(keyButton(letter.toLocaleUpperCase("tr"), letter));
     }
     kb.appendChild(rowEl);
   }
@@ -251,7 +253,6 @@ function replaySaved(): void {
   paintKeyboard();
 }
 
-void ANSWERS;
 
 try {
   setup();

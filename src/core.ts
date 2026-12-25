@@ -5,32 +5,22 @@ export type Verdict = "correct" | "present" | "absent";
 
 export const WORD_LEN = 5;
 export const MAX_GUESSES = 6;
+export const KEY_ROWS = ["qwertyuıopğü", "asdfghjklşi", "zxcvbnmöç"] as const;
 
 /** The answer list: hand-picked common Turkish five-letter words. */
 export const ANSWERS: readonly string[] = [
-  "kitap", "kalem", "masa", "elma", "armut", "kapak", "çicek", "balık",
-  "ekmek", "sütlaç", "kavun", "karpuz", "kiraz", "erik", "muz",
-  "deniz", "dalga", "kumsal", "fener", "gemi", "yelken", "liman",
-  "orman", "ağaç", "yaprak", "kök", "çiçek", "bahçe", "toprak", "taş",
-  "evren", "yıldız", "güneş", "ay", "bulut", "yağmur", "rüzgar", "fırtına",
-  "kitaplık", "kütüphane", "defter", "kalemlik", "silgi", "çanta",
-  "okul", "sınıf", "öğretmen", "öğrenci", "ders", "sınav", "karnem",
-  "aile", "anne", "baba", "kardeş", "dede", "nine", "arkadaş", "komşu",
-  "sevgi", "gülümse", "mutluluk", "huzur", "umut", "hayal", "dilek",
-  "yolcu", "bilet", "tren", "otobüs", "uçak", "bisiklet", "araba",
-  "mutfak", "banyo", "yatak", "salon", "balkon", "merdiven", "kapı",
-  "kışlık", "yazlık", "bahar", "sonbahar", "kış", "yaz",
-  "peynir", "zeytin", "çaydanlık", "bardak", "tabak", "kaşık", "çatal", "bıçak",
-  "bal", "reçel", "tereyağı", "yoğurt", "çorba", "pilav", "kebap", "baklava",
-  "şehir", "köy", "kasaba", "sokak", "cadde", "meydan", "park", "köprü",
-  "dağ", "tepe", "vadi", "nehir", "göl", "şelale", "kaynak", "pınar",
+  "kitap", "kalem", "armut", "kapak", "balık", "ekmek", "kavun", "kiraz",
+  "deniz", "dalga", "fener", "liman", "orman", "çiçek", "bahçe", "evren",
+  "güneş", "bulut", "silgi", "çanta", "sınıf", "sınav", "komşu", "sevgi",
+  "huzur", "hayal", "dilek", "yolcu", "bilet", "araba", "banyo", "yatak",
+  "salon", "bahar", "tabak", "kaşık", "çatal", "bıçak", "reçel", "çorba",
+  "pilav", "kebap", "şehir", "sokak", "cadde", "köprü", "nehir", "pınar",
 ];
 
 /** Extra words accepted as guesses (not answers). */
 export const EXTRA_VALID: readonly string[] = [
-  "kale", "masa", "kelebek", "araba", "satır", "sesli", "izlem", "oyun",
-  "tenis", "koşu", "yüzmek", "kazmak", "esnemek", "gülmek", "ağlamak",
-  "masal", "öykü", "roman", "şiir", "şarkı", "müzik", "dans", "ritim",
+  "satır", "sesli", "izlem", "tenis", "masal", "roman", "şarkı", "müzik",
+  "ritim",
 ];
 
 export const VALID_WORDS: ReadonlySet<string> = new Set(

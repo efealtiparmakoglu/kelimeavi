@@ -25,7 +25,7 @@
   #keyboard { display: flex; flex-direction: column; gap: 4px; }
   .kb-row { display: flex; gap: 4px; justify-content: center; }
   .key {
-    min-width: 30px; height: 40px; padding: 0 6px;
+    flex: 0 1 32px; min-width: 0; height: 40px; padding: 0 2px;
     border: 1px solid #2c343c; background: #1b2129; color: #d7dde3;
     font: inherit; font-size: 13px; cursor: pointer;
   }
@@ -70,32 +70,22 @@ window.addEventListener("unhandledrejection", (e) => {
 
 export const WORD_LEN = 5;
 export const MAX_GUESSES = 6;
+export const KEY_ROWS = ["qwertyuıopğü", "asdfghjklşi", "zxcvbnmöç"]         ;
 
 /** The answer list: hand-picked common Turkish five-letter words. */
 export const ANSWERS                    = [
-  "kitap", "kalem", "masa", "elma", "armut", "kapak", "çicek", "balık",
-  "ekmek", "sütlaç", "kavun", "karpuz", "kiraz", "erik", "muz",
-  "deniz", "dalga", "kumsal", "fener", "gemi", "yelken", "liman",
-  "orman", "ağaç", "yaprak", "kök", "çiçek", "bahçe", "toprak", "taş",
-  "evren", "yıldız", "güneş", "ay", "bulut", "yağmur", "rüzgar", "fırtına",
-  "kitaplık", "kütüphane", "defter", "kalemlik", "silgi", "çanta",
-  "okul", "sınıf", "öğretmen", "öğrenci", "ders", "sınav", "karnem",
-  "aile", "anne", "baba", "kardeş", "dede", "nine", "arkadaş", "komşu",
-  "sevgi", "gülümse", "mutluluk", "huzur", "umut", "hayal", "dilek",
-  "yolcu", "bilet", "tren", "otobüs", "uçak", "bisiklet", "araba",
-  "mutfak", "banyo", "yatak", "salon", "balkon", "merdiven", "kapı",
-  "kışlık", "yazlık", "bahar", "sonbahar", "kış", "yaz",
-  "peynir", "zeytin", "çaydanlık", "bardak", "tabak", "kaşık", "çatal", "bıçak",
-  "bal", "reçel", "tereyağı", "yoğurt", "çorba", "pilav", "kebap", "baklava",
-  "şehir", "köy", "kasaba", "sokak", "cadde", "meydan", "park", "köprü",
-  "dağ", "tepe", "vadi", "nehir", "göl", "şelale", "kaynak", "pınar",
+  "kitap", "kalem", "armut", "kapak", "balık", "ekmek", "kavun", "kiraz",
+  "deniz", "dalga", "fener", "liman", "orman", "çiçek", "bahçe", "evren",
+  "güneş", "bulut", "silgi", "çanta", "sınıf", "sınav", "komşu", "sevgi",
+  "huzur", "hayal", "dilek", "yolcu", "bilet", "araba", "banyo", "yatak",
+  "salon", "bahar", "tabak", "kaşık", "çatal", "bıçak", "reçel", "çorba",
+  "pilav", "kebap", "şehir", "sokak", "cadde", "köprü", "nehir", "pınar",
 ];
 
 /** Extra words accepted as guesses (not answers). */
 export const EXTRA_VALID                    = [
-  "kale", "masa", "kelebek", "araba", "satır", "sesli", "izlem", "oyun",
-  "tenis", "koşu", "yüzmek", "kazmak", "esnemek", "gülmek", "ağlamak",
-  "masal", "öykü", "roman", "şiir", "şarkı", "müzik", "dans", "ritim",
+  "satır", "sesli", "izlem", "tenis", "masal", "roman", "şarkı", "müzik",
+  "ritim",
 ];
 
 export const VALID_WORDS                      = new Set(
@@ -222,7 +212,9 @@ function load()        {
     const raw = localStorage.getItem(STORAGE);
     if (raw) {
       const saved = JSON.parse(raw)         ;
-      if (saved.date === todayLocalDateString() && saved.answer) return saved;
+      if (saved.date === todayLocalDateString() && isValidWord(saved.answer) &&
+          Array.isArray(saved.guesses) && saved.guesses.every(isValidWord)) return saved;
+      return { answer: dailyWord(), guesses: [], date: todayLocalDateString(), stats: saved.stats ?? emptyStats() };
     }
   } catch {
     /* fall through to a fresh game */
@@ -262,7 +254,7 @@ function buildBoard()       {
 function buildKeyboard()       {
   const kb = document.getElementById("keyboard")               ;
   kb.innerHTML = "";
-  const rows = ["euıoüpa", "rtyşghjkl", "zcvbnmöqwx", "⏎"];
+  const rows = [...KEY_ROWS, "⏎"];
   for (const row of rows) {
     const rowEl = document.createElement("div");
     rowEl.className = "kb-row";
@@ -272,7 +264,7 @@ function buildKeyboard()       {
         rowEl.appendChild(keyButton("←", "Backspace"));
         continue;
       }
-      rowEl.appendChild(keyButton(letter.toUpperCase(), letter));
+      rowEl.appendChild(keyButton(letter.toLocaleUpperCase("tr"), letter));
     }
     kb.appendChild(rowEl);
   }
@@ -441,7 +433,6 @@ function replaySaved()       {
   paintKeyboard();
 }
 
-void ANSWERS;
 
 try {
   setup();
