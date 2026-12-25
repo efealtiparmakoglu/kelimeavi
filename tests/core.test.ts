@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   ANSWERS,
+  KEY_ROWS,
   applyResult,
   dailyIndex,
   dailyWord,
@@ -86,4 +87,17 @@ test("stats: streaks update correctly", () => {
 test("isWin needs all correct", () => {
   assert.ok(isWin(["correct", "correct", "correct", "correct", "correct"]));
   assert.ok(!isWin(["correct", "present", "correct", "correct", "correct"]));
+});
+
+test("every daily answer can be entered and scored", () => {
+  assert.ok(ANSWERS.length > 0);
+  assert.equal(new Set(ANSWERS).size, ANSWERS.length);
+  for (const answer of ANSWERS) {
+    assert.equal(answer.length, 5, answer);
+    for (const letter of answer) assert.ok(KEY_ROWS.join("").includes(letter), letter);
+    assert.ok(isValidWord(answer.toLocaleUpperCase("tr")), answer);
+    assert.ok(isWin(evaluate(answer, answer)), answer);
+  }
+  assert.equal(isValidWord("masa"), false);
+  assert.equal(isValidWord("çicek"), false);
 });
